@@ -1,32 +1,47 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudyMate AI</title>
-
-    <!-- Connect CSS -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyMate AI</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <header class="site-header">
+    <h1>StudyMate AI &#128218;</h1>
+    <p>Your personal study assistant</p>
+  </header>
 
-    <header>
-        <h2>StudyMate AI 📚</h2>
-        <p>Your personal study assistant</p>
-    </header>
+  <section class="hero">
+    <h2>Learn smarter, study better.</h2>
+    <p>Ask questions, simplify difficult topics and prepare for tests.</p>
+    <button id="startBtn" class="primary">Get Started</button>
+  </section>
 
-    <main class="container">
-        <h1>Learn smarter, study better.</h1>
+  <section id="assistant" class="assistant">
+    <h3>Study assistant</h3>
+    <p class="hint">Type a topic, pick a mode, then tap Ask.</p>
 
-        <p>Ask questions, simplify difficult topics and prepare for tests.</p>
+    <label for="question" class="sr-only">Your topic or question</label>
+    <input id="question" type="text" placeholder="e.g. photosynthesis" autocomplete="off">
 
-        <button id="startButton">Get Started</button>
-    </main>
+    <div class="modes" role="group" aria-label="Answer mode">
+      <button class="mode active" data-mode="explain">Explain</button>
+      <button class="mode" data-mode="simple">Simplify</button>
+      <button class="mode" data-mode="quiz">Quiz me</button>
+    </div>
 
-    <!-- Connect JavaScript -->
-    <script src="script.js"></script>
+    <button id="askBtn" class="primary wide">Ask</button>
 
+    <div class="chips" id="chips" aria-label="Try a topic"></div>
+
+    <div id="response" class="response" aria-live="polite">
+      <p class="placeholder">Your answer will appear here.</p>
+    </div>
+
+    <p class="note">Demo version: answers are preset for a few topics.</p>
+  </section>
+
+  <script src="script.js"></script>
 </body>
 </html>
